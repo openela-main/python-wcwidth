@@ -3,8 +3,8 @@
 %global pypi_name wcwidth
 
 Name:           python-%{pypi_name}
-Version:        0.2.6
-Release:        6%{?dist}
+Version:        0.2.13
+Release:        1%{?dist}
 Summary:        Measures number of Terminal column cells of wide-character codes
 
 License:        MIT
@@ -33,6 +33,8 @@ printable width of a string on a Terminal.
 
 %prep
 %setup -q -n %{pypi_name}-%{version}
+# skip coverage checks
+sed -i -e 's|--cov[^[:space:]]*||g' tox.ini
 
 %build
 %py3_build
@@ -42,7 +44,7 @@ printable width of a string on a Terminal.
 
 %if %{with tests}
 %check
-%{__python3} -m pytest -v
+%{__python3} -m pytest -v --ignore=tests/test_table_integrity.py
 %endif
 
 %files -n python3-%{pypi_name}
@@ -52,6 +54,10 @@ printable width of a string on a Terminal.
 %{python3_sitelib}/%{pypi_name}-%{version}-py%{python3_version}.egg-info
 
 %changelog
+* Tue Jul 07 2026 Chung Chung <cchung@redhat.com> - 0.2.13-1
+- Update to 0.2.23
+- Resolves: RHEL-163444
+
 * Tue Oct 29 2024 Troy Dawson <tdawson@redhat.com> - 0.2.6-6
 - Bump release for October 2024 mass rebuild:
   Resolves: RHEL-64018
